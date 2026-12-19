@@ -1,0 +1,84 @@
+﻿@import url('https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&family=Playfair+Display:wght@600;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: 'DM Sans', system-ui, -apple-system, sans-serif;
+  --font-display: 'Playfair Display', Georgia, serif;
+  --color-ink: #1a1a1a;
+  --color-ink-muted: #5f5f5f;
+  --color-ink-soft: #7a7a7a;
+  --color-surface: #FAFAF8;
+  --color-surface-alt: #F3F1ED;
+  --color-card: #FFFFFF;
+  --color-line: #E8E4DF;
+  --color-line-dark: #D6D1CA;
+  --color-brand: #1a1a1a;
+  --color-brand-hover: #333333;
+  --color-accent: #B86B4B;
+  --color-accent-soft: #F7F0EC;
+  --color-success: #2F7A5E;
+  --color-success-soft: #ECF6F1;
+  --color-danger: #C94B4B;
+  --color-danger-soft: #FBF0F0;
+  --color-warn: #B07A2A;
+  --color-warn-soft: #FBF6EA;
+}
+
+/* Base resets and typography */
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  color: var(--color-ink);
+  background: var(--color-surface);
+  -webkit-font-smoothing: antialiased;
+  line-height: 1.5;
+}
+img { display: block; max-width: 100%; }
+a { color: inherit; text-decoration: none; }
+button { font-family: inherit; cursor: pointer; }
+input, select, textarea { font-family: inherit; }
+
+/* Utility classes used across the app */
+.container-page { max-width: 1280px; margin: 0 auto; padding-left: 20px; padding-right: 20px; }
+@media (min-width: 768px) { .container-page { padding-left: 32px; padding-right: 32px; } }
+
+.font-display { font-family: var(--font-display); }
+
+/* Focus ring for keyboard accessibility */
+:focus-visible {
+  outline: 2px solid var(--color-ink);
+  outline-offset: 2px;
+}
+input:focus-visible, select:focus-visible, textarea:focus-visible {
+  outline: 2px solid #1a1a1a;
+  outline-offset: 0px;
+  border-color: #1a1a1a;
+}
+
+/* Hide number input spinners for cleaner quantity UI */
+input[type='number']::-webkit-inner-spin-button,
+input[type='number']::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
+input[type='number'] { -moz-appearance: textfield; }
+
+/* Subtle scrollbar */
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: #d6d1ca; border-radius: 4px; }
+::-webkit-scrollbar-thumb:hover { background: #b8b2aa; }
+
+/* Skeleton shimmer */
+@keyframes shimmer {
+  0% { background-position: -400px 0; }
+  100% { background-position: 400px 0; }
+}
+.skeleton {
+  background: linear-gradient(90deg, #f0eeea 25%, #f7f5f2 37%, #f0eeea 63%);
+  background-size: 800px 100%;
+  animation: shimmer 1.4s infinite linear;
+  border-radius: 6px;
+}
+
+/* Price strike */
+.price-mrp { color: #8a8a8a; text-decoration: line-through; }
